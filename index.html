@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seen / Read 2027</title>
+<style>
+  /* ---- Playfair Display (all weights/styles the page uses) ---- */
+  @font-face{font-family:'Playfair Display';font-weight:400;font-style:normal;font-display:swap;
+    src:url('https://cdn.jsdelivr.net/npm/@fontsource/playfair-display/files/playfair-display-latin-400-normal.woff2') format('woff2');}
+  @font-face{font-family:'Playfair Display';font-weight:400;font-style:italic;font-display:swap;
+    src:url('https://cdn.jsdelivr.net/npm/@fontsource/playfair-display/files/playfair-display-latin-400-italic.woff2') format('woff2');}
+  @font-face{font-family:'Playfair Display';font-weight:700;font-style:normal;font-display:swap;
+    src:url('https://cdn.jsdelivr.net/npm/@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2') format('woff2');}
+  @font-face{font-family:'Playfair Display';font-weight:700;font-style:italic;font-display:swap;
+    src:url('https://cdn.jsdelivr.net/npm/@fontsource/playfair-display/files/playfair-display-latin-700-italic.woff2') format('woff2');}
+  @font-face{font-family:'Playfair Display';font-weight:800;font-style:normal;font-display:swap;
+    src:url('https://cdn.jsdelivr.net/npm/@fontsource/playfair-display/files/playfair-display-latin-800-normal.woff2') format('woff2');}
+
+  :root{
+    --orange:#FF5A00;
+    --ikb:#0030AD;
+    --paper:#FBFBF9;
+    --ink:#1A1A1A;
+    --muted:#8A8A82;
+    --rule:#E4E2DC;
+    --font: 'Playfair Display', Georgia, serif;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font);
+    font-size:19px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ max-width:920px; margin:0 auto; padding:56px 28px 120px; }
+
+  /* ---- Masthead ---- */
+  .masthead{ display:block; width:100%; height:auto; }
+  .mtile{ font-family:var(--font); font-weight:400; font-size:110px; }
+  .mlabel{ font-family:var(--font); font-weight:400; font-size:24px; }
+
+  .intro{
+    font-style:italic;
+    color:#5a5a52;
+    font-size:18px;
+    max-width:52ch;
+    margin:26px 2px 0;
+  }
+
+  hr{ border:0; border-top:1px dashed var(--rule); margin:42px 0; }
+
+  /* ---- Legend ---- */
+  .legend{ font-size:18px; line-height:2; }
+  .legend .label{ color:var(--muted); font-style:italic; }
+  .legend-group + .legend-group{ margin-top:18px; }
+
+  /* ---- The notation system ---- */
+  .book   { font-weight:700; }
+  .story  { font-style:italic; }
+  .article{ font-weight:700; font-style:italic; }
+  .play   { font-weight:700; }
+  .movie  { text-transform:uppercase; font-weight:700; }
+  .shortf { text-transform:uppercase; font-weight:700; }
+  .tv     { text-transform:uppercase; font-weight:400; letter-spacing:.03em; }
+  .ast    { color:var(--orange); font-weight:700; }
+  .rating { color:var(--orange); font-size:.8em; margin-left:6px; }
+
+  /* ---- Months + entries ---- */
+  .month{
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.18em;
+    font-size:15px;
+    color:var(--ikb);
+    margin:40px 0 12px;
+  }
+  .month.empty{ color:var(--muted); opacity:.5; }
+  ul.log{ list-style:none; margin:0; padding:0; }
+  ul.log li{ padding:7px 0; }
+  .by{ color:var(--muted); font-style:italic; font-size:.9em; }
+
+  footer{
+    margin-top:76px;
+    font-size:14px;
+    font-style:italic;
+    color:var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- =========================== MASTHEAD =========================== -->
+  <!-- Built as SVG so it scales cleanly. Each letter is a white <rect>
+       (tile) with a <text> on top; the varied y values make the bounce. -->
+  <svg class="masthead" viewBox="0 0 960 390" role="img" aria-label="Seen / read 2027 — a media diary">
+    <rect x="0" y="0" width="960" height="390" fill="var(--orange)"/>
+
+    <!-- letter tiles: SEEN sits high, READ steps down lower; each word alternates -->
+    <rect x="27"  y="65"  width="76"  height="136" fill="#fff"/>
+    <rect x="112" y="31"  width="80"  height="125" fill="#fff"/>
+    <rect x="200" y="65"  width="78"  height="136" fill="#fff"/>
+    <rect x="287" y="31"  width="91"  height="125" fill="#fff"/>
+    <rect x="422" y="174" width="90"  height="136" fill="#fff"/>
+    <rect x="520" y="141" width="81"  height="124" fill="#fff"/>
+    <rect x="608" y="174" width="96"  height="136" fill="#fff"/>
+    <rect x="715" y="141" width="101" height="124" fill="#fff"/>
+
+    <!-- long thin blue slash bridging SEEN and READ -->
+    <polygon points="433,69 446,69 350,279 337,279" fill="var(--ikb)"/>
+
+    <!-- letters: alternating blue / orange, regular weight -->
+    <text class="mtile" x="65"  y="172" text-anchor="middle" fill="var(--ikb)">S</text>
+    <text class="mtile" x="152" y="132" text-anchor="middle" fill="var(--orange)">E</text>
+    <text class="mtile" x="239" y="172" text-anchor="middle" fill="var(--ikb)">E</text>
+    <text class="mtile" x="332" y="132" text-anchor="middle" fill="var(--orange)">N</text>
+    <text class="mtile" x="467" y="281" text-anchor="middle" fill="var(--orange)">R</text>
+    <text class="mtile" x="560" y="242" text-anchor="middle" fill="var(--ikb)">E</text>
+    <text class="mtile" x="656" y="281" text-anchor="middle" fill="var(--orange)">A</text>
+    <text class="mtile" x="765" y="242" text-anchor="middle" fill="var(--ikb)">D</text>
+
+    <!-- year tile, bottom-right -->
+    <rect x="826" y="266" width="115" height="76" fill="#fff"/>
+    <text x="883" y="326" text-anchor="middle" fill="var(--ikb)"
+          style="font-family:var(--font);font-weight:700;font-size:62px">&#8217;27</text>
+
+    <!-- footer band -->
+    <rect x="0" y="352" width="960" height="38" fill="var(--ikb)"/>
+    <text x="935" y="378" text-anchor="end" fill="#fff"
+          style="font-family:var(--font);font-weight:400;font-size:20px;letter-spacing:3px">A media diary</text>
+  </svg>
+
+  <p class="intro">Everything I read and watched in 2027.</p>
+
+  <hr>
+
+  <!-- =========================== LEGEND =========================== -->
+  <div class="legend">
+    <div class="legend-group">
+      <div><span class="book">Bold</span> <span class="label">— book</span></div>
+      <div><span class="story">“Italic + quotes”</span> <span class="label">— short story</span></div>
+      <div><span class="article">Bold italic</span> <span class="label">— article</span></div>
+      <div><span class="play">“Bold + quotes”</span> <span class="label">— play</span></div>
+    </div>
+    <div class="legend-group">
+      <div><span class="movie">All caps bold</span> <span class="label">— movie</span></div>
+      <div><span class="shortf">All caps bold<span class="ast">*</span></span> <span class="label">— short film</span></div>
+      <div><span class="tv">All caps</span> <span class="label">— tv series</span></div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- =========================== THE LOG =========================== -->
+  <!--
+    TO ADD AN ENTRY: copy a <li> into the right month and wrap the title
+    in the class that matches what it is:
+      book → "book"     short story → "story"   article → "article"
+      play → "play"     movie → "movie"         tv series → "tv"
+      short film → "shortf"  (and add <span class="ast">*</span> after the title)
+    The <span class="by"> author/director part is optional.
+    To rate it, add <span class="rating">8/10</span> at the end of the line.
+  -->
+
+  <div class="month">January</div>
+  <ul class="log">
+    <li><span class="book">Trust</span> <span class="by">- Hernan Diaz</span> <span class="rating">8/10</span></li>
+    <li><span class="story">“The Lottery”</span> <span class="by">- Shirley Jackson</span> <span class="rating">7/10</span></li>
+    <li><span class="article">The Case for Letting Malibu Burn</span> <span class="by">— Mike Davis</span> <span class="rating">8/10</span></li>
+    <li><span class="movie">Past Lives</span> <span class="by">— dir. Celine Song</span> <span class="rating">9/10</span></li>
+    <li><span class="shortf">The Wonderful Story of Henry Sugar<span class="ast">*</span></span> <span class="by">— dir. Wes Anderson</span> <span class="rating">8/10</span></li>
+    <li><span class="tv">The Bear</span> <span class="by">— S3</span> <span class="rating">8/10</span></li>
+    <li><span class="play">“Uncle Vanya”</span> <span class="by">— Chekhov</span> <span class="rating">9/10</span></li>
+  </ul>
+
+  <div class="month empty">February</div>
+  <ul class="log"><li>&nbsp;</li></ul>
+
+  <div class="month empty">March</div>
+  <ul class="log"><li>&nbsp;</li></ul>
+
+  <div class="month empty">April</div>
+  <ul class="log"><li>&nbsp;</li></ul>
+
+  <div class="month empty">May</div>
+  <ul class="log"><li>&nbsp;</li></ul>
+
+  <div class="month empty">June</div>
+  <ul class="log"><li>&nbsp;</li></ul>
+
+  <div class="month empty">July</div>
+  <ul class="log"><li>&nbsp;</li></ul>
+
+  <div class="month empty">August</div>
+  <ul class="log"><li>&nbsp;</li></ul>
+
+  <div class="month empty">September</div>
+  <ul class="log"><li>&nbsp;</li></ul>
+
+  <div class="month empty">October</div>
+  <ul class="log"><li>&nbsp;</li></ul>
+
+  <div class="month empty">November</div>
+  <ul class="log"><li>&nbsp;</li></ul>
+
+  <div class="month empty">December</div>
+  <ul class="log"><li>&nbsp;</li></ul>
+
+  <footer>Kept since January 2027.</footer>
+
+</div>
+</body>
+</html>
